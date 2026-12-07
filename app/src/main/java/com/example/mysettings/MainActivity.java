@@ -1,6 +1,7 @@
 package com.example.mysettings;
 
 import android.content.Intent;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -13,48 +14,45 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        setupNavigation();
+        bindByName("btnNetwork", NetworkInternetActivity.class, null);
+        bindByName("btnStorage", StorageActivity.class, null);
+        bindByName("btnMemory", MemoryUseActivity.class, null);
+        bindByName("btnDisplay", DisplayActivity.class, null);
+        bindByName("btnSound", SoundActivity.class, null);
+        bindByName("btnSystem", SystemActivity.class, null);
+
+        bindByName("btnConnectedDevices", null, "Connected devices");
+        bindByName("btnAppsNotifications", null, "Apps & notifications");
+        bindByName("btnAppUpdate", null, "System apps are up to date");
+        bindByName("btnBatteryLab", null, "Battery Lab: 57% - 1 day, 14 hr left");
+        bindByName("btnSystemNavigation", null, "System navigation");
+        bindByName("btnThemeLockscreen", null, "Theme & lockscreen");
+        bindByName("btnSecurityLocation", null, "Security & location");
+        bindByName("btnAccounts", null, "No accounts added");
+        bindByName("btnGameMode", null, "Game mode enabled");
+        bindByName("btnSmartPanel", null, "Smart Panel");
+        bindByName("btnVoiceBroadcast", null, "Intelligent voice broadcast");
+        bindByName("btnMicroIntelligence", null, "Micro intelligence");
+        bindByName("btnAccessibility", null, "Accessibility");
+        bindByName("btnDigitalWellbeing", null, "Digital Wellbeing");
+        bindByName("btnGoogle", null, "Google Services");
+        bindByName("btnHiosLab", null, "HiOS Lab");
     }
 
-    private void setupNavigation() {
-        // Primary Functional Sub-Screens
-        bindActivity(R.id.btnNetwork, NetworkInternetActivity.class);
-        bindActivity(R.id.btnStorage, StorageActivity.class);
-        bindActivity(R.id.btnMemory, MemoryUseActivity.class);
-        bindActivity(R.id.btnDisplay, DisplayActivity.class);
-        bindActivity(R.id.btnSound, SoundActivity.class);
-        bindActivity(R.id.btnSystem, SystemActivity.class);
+    private void bindByName(String idName, Class<?> targetActivity, String toastMessage) {
+        Resources res = getResources();
+        int resId = res.getIdentifier(idName, "id", getPackageName());
+        if (resId == 0) return;
 
-        // Remaining HiOS Menu Items
-        bindPlaceholder(R.id.btnConnectedDevices, "Connected devices");
-        bindPlaceholder(R.id.btnAppsNotifications, "Apps & notifications");
-        bindPlaceholder(R.id.btnAppUpdate, "System apps are up to date");
-        bindPlaceholder(R.id.btnBatteryLab, "Battery Lab: 57% - 1 day, 14 hr left");
-        bindPlaceholder(R.id.btnSystemNavigation, "System navigation");
-        bindPlaceholder(R.id.btnThemeLockscreen, "Theme & lockscreen");
-        bindPlaceholder(R.id.btnSecurityLocation, "Security & location");
-        bindPlaceholder(R.id.btnAccounts, "No accounts added");
-        bindPlaceholder(R.id.btnGameMode, "Game mode enabled");
-        bindPlaceholder(R.id.btnSmartPanel, "Smart Panel");
-        bindPlaceholder(R.id.btnVoiceBroadcast, "Intelligent voice broadcast");
-        bindPlaceholder(R.id.btnMicroIntelligence, "Micro intelligence");
-        bindPlaceholder(R.id.btnAccessibility, "Accessibility");
-        bindPlaceholder(R.id.btnDigitalWellbeing, "Digital Wellbeing");
-        bindPlaceholder(R.id.btnGoogle, "Google Services");
-        bindPlaceholder(R.id.btnHiosLab, "HiOS Lab");
-    }
-
-    private void bindActivity(int viewId, Class<?> targetActivity) {
-        View view = findViewById(viewId);
+        View view = findViewById(resId);
         if (view != null) {
-            view.setOnClickListener(v -> startActivity(new Intent(this, targetActivity)));
-        }
-    }
-
-    private void bindPlaceholder(int viewId, String label) {
-        View view = findViewById(viewId);
-        if (view != null) {
-            view.setOnClickListener(v -> Toast.makeText(this, label, Toast.LENGTH_SHORT).show());
+            view.setOnClickListener(v -> {
+                if (targetActivity != null) {
+                    startActivity(new Intent(this, targetActivity));
+                } else if (toastMessage != null) {
+                    Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show();
+                }
+            });
         }
     }
 }
