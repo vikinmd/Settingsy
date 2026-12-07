@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Settings"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SettingsReplicar">
+
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".sub.NetworkInternetActivity" android:exported="false" />
+        <activity android:name=".sub.ConnectedDevicesActivity" android:exported="false" />
+        <activity android:name=".sub.AppsNotificationsActivity" android:exported="false" />
+        <activity android:name=".sub.AppInfoActivity" android:exported="false" />
+        <activity android:name=".sub.AppUpdateActivity" android:exported="false" />
+        <activity android:name=".sub.BatteryLabActivity" android:exported="false" />
+        <activity android:name=".sub.DisplayActivity" android:exported="false" />
+        <activity android:name=".sub.SystemNavigationActivity" android:exported="false" />
+        <activity android:name=".sub.ThemeLockscreenActivity" android:exported="false" />
+        <activity android:name=".sub.SoundActivity" android:exported="false" />
+        <activity android:name=".sub.StorageActivity" android:exported="false" />
+        <activity android:name=".sub.MemoryUseActivity" android:exported="false" />
+        <activity android:name=".sub.SecurityLocationActivity" android:exported="false" />
+        <activity android:name=".sub.AccountsActivity" android:exported="false" />
+        <activity android:name=".sub.GameModeActivity" android:exported="false" />
+        <activity android:name=".sub.IntelligentVoiceActivity" android:exported="false" />
+        <activity android:name=".sub.MicroIntelligenceActivity" android:exported="false" />
+        <activity android:name=".sub.AccessibilityActivity" android:exported="false" />
+        <activity android:name=".sub.DigitalWellbeingActivity" android:exported="false" />
+        <activity android:name=".sub.GoogleServicesActivity" android:exported="false" />
+        <activity android:name=".sub.HiosLabActivity" android:exported="false" />
+        <activity android:name=".sub.SystemActivity" android:exported="false" />
+        <activity android:name=".sub.AboutPhoneActivity" android:exported="false" />
+        <activity android:name=".sub.ResetOptionsActivity" android:exported="false" />
+        <activity android:name=".sub.FactoryResetActivity" android:exported="false" />
+
+    </application>
+</manifest>
