@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F2F2F7">
+
+    <!-- Main System & Reset Options View -->
+    <LinearLayout
+        android:id="@+id/layoutSystemMain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="System"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#1C1C1E"
+            android:padding="24dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:paddingVertical="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Languages &amp; input"
+                    android:textSize="16sp"
+                    android:textColor="#1C1C1E" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="English (United Kingdom)"
+                    android:textSize="12sp"
+                    android:textColor="#8E8E93" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:background="#C6C6C8"
+                android:layout_marginStart="16dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Date &amp; time"
+                    android:textSize="16sp"
+                    android:textColor="#1C1C1E" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="GMT+03:00 East Africa Time"
+                    android:textSize="12sp"
+                    android:textColor="#8E8E93" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:background="#C6C6C8"
+                android:layout_marginStart="16dp" />
+
+            <LinearLayout
+                android:id="@+id/btnResetOptions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="?attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Reset options"
+                    android:textSize="16sp"
+                    android:textColor="#1C1C1E" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Network, apps, or device can be reset"
+                    android:textSize="12sp"
+                    android:textColor="#8E8E93" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Factory Reset Confirmation View -->
+    <LinearLayout
+        android:id="@+id/layoutFactoryResetConfirm"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#F2F2F7"
+        android:visibility="gone"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Erase all data (factory reset)"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#1C1C1E"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="This will erase all data from your phone's internal storage, including:\n\n• Your Google account\n• System and app data and settings\n• Downloaded apps\n• Music, photos, and other user data"
+            android:textSize="15sp"
+            android:textColor="#3A3A3C"
+            android:lineSpacingExtra="4dp"
+            android:layout_marginBottom="32dp" />
+
+        <Button
+            android:id="@+id/btnEraseAllData"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="ERASE ALL DATA"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#FF3B30"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Full-Screen Power-Off / Shutdown Overlay -->
+    <LinearLayout
+        android:id="@+id/layoutBootScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#000000"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/txtBootLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="itel"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:textColor="#FF0033"
+            android:letterSpacing="0.05" />
+
+        <TextView
+            android:id="@+id/txtBootStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Erasing internal storage..."
+            android:textSize="14sp"
+            android:textColor="#AAAAAA"
+            android:layout_marginTop="24dp" />
+
+        <ProgressBar
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:indeterminateTint="#FFFFFF"
+            android:layout_marginTop="16dp" />
+    </LinearLayout>
+
+</FrameLayout>
+          
