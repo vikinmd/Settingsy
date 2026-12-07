@@ -1,76 +1,95 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F2F2F7">
+    android:background="#FFFFFF">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Sound &amp; vibration"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="#1C1C1E"
-        android:padding="24dp" />
-
-    <!-- Volume Sliders Card -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@android:color/white"
-        android:padding="16dp"
-        android:layout_marginBottom="16dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Ring &amp; notification volume"
-            android:textSize="14sp"
-            android:textColor="#1C1C1E" />
-
-        <SeekBar
-            android:id="@+id/seekRingVolume"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Media volume"
-            android:textSize="14sp"
-            android:textColor="#1C1C1E" />
-
-        <SeekBar
-            android:id="@+id/seekMediaVolume"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
-    </LinearLayout>
-
-    <!-- Phone Ringtone Section Header -->
-    <TextView
-        android:id="@+id/txtCurrentRingtone"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Phone ringtone (Tap to preview &amp; select)"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:textColor="#8E8E93"
         android:paddingHorizontal="20dp"
-        android:paddingBottom="8dp" />
+        android:paddingBottom="24dp">
 
-    <!-- Live List of Phone's System Ringtones -->
-    <ListView
-        android:id="@+id/listRingtones"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="@android:color/white"
-        android:divider="#E5E5EA"
-        android:dividerHeight="0.5dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/btnBackSound" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="&lt;" android:textSize="24sp" android:textColor="#2979FF" android:paddingEnd="16dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sound" android:textSize="20sp" android:textColor="#1C1C1E" />
+        </LinearLayout>
 
-</LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Media volume" android:textSize="15sp" android:textColor="#1C1C1E" android:paddingTop="10dp" />
+        <SeekBar android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="60" android:layout_marginBottom="10dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Alarm volume" android:textSize="15sp" android:textColor="#1C1C1E" />
+        <SeekBar android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="85" android:layout_marginBottom="10dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ring volume" android:textSize="15sp" android:textColor="#1C1C1E" />
+        <SeekBar android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="55" android:layout_marginBottom="10dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Notification volume" android:textSize="15sp" android:textColor="#1C1C1E" />
+        <SeekBar android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="85" android:layout_marginBottom="14dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Also vibrate for calls" android:textSize="16sp" android:textColor="#1C1C1E" />
+            <Switch android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Increasing incoming ringtone" android:textSize="16sp" android:textColor="#1C1C1E" />
+            <Switch android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="false" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingVertical="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Do not disturb" android:textSize="16sp" android:textColor="#1C1C1E" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Off" android:textSize="12sp" android:textColor="#8E8E93" />
+        </LinearLayout>
+
+        <!-- Tappable Ringtone Pickers using real system RingtoneManager -->
+        <LinearLayout android:id="@+id/btnRingtone1" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingVertical="12dp" android:clickable="true" android:focusable="true">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Phone ringtone 1" android:textSize="16sp" android:textColor="#1C1C1E" />
+            <TextView android:id="@+id/tvRingtone1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Digital" android:textSize="12sp" android:textColor="#8E8E93" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/btnRingtone2" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingVertical="12dp" android:clickable="true" android:focusable="true">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Phone ringtone 2" android:textSize="16sp" android:textColor="#1C1C1E" />
+            <TextView android:id="@+id/tvRingtone2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Passion" android:textSize="12sp" android:textColor="#8E8E93" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/btnNotifSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingVertical="12dp" android:clickable="true" android:focusable="true">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Default notification sound" android:textSize="16sp" android:textColor="#1C1C1E" />
+            <TextView android:id="@+id/tvNotifSound" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pebble" android:textSize="12sp" android:textColor="#8E8E93" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/btnAlarmSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingVertical="12dp" android:clickable="true" android:focusable="true">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Default alarm sound" android:textSize="16sp" android:textColor="#1C1C1E" />
+            <TextView android:id="@+id/tvAlarmSound" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Morning Scent" android:textSize="12sp" android:textColor="#8E8E93" />
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Other sounds and vibrations" android:textSize="13sp" android:textColor="#2979FF" android:paddingTop="14dp" android:paddingBottom="6dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Dial pad tones" android:textSize="16sp" android:textColor="#1C1C1E" />
+            <Switch android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Screen locking sounds" android:textSize="16sp" android:textColor="#1C1C1E" />
+            <Switch android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="false" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Touch sounds" android:textSize="16sp" android:textColor="#1C1C1E" />
+            <Switch android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="false" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Touch vibration" android:textSize="16sp" android:textColor="#1C1C1E" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Haptic feedback for tap, keyboard, and more" android:textSize="12sp" android:textColor="#8E8E93" />
+            </LinearLayout>
+            <Switch android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="false" />
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sound enhancement" android:textSize="16sp" android:textColor="#1C1C1E" android:paddingVertical="12dp" />
+    </LinearLayout>
+</ScrollView>
+
