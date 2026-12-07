@@ -1,123 +1,64 @@
 package com.example.mysettings;
 
-import android.content.Context;
-import android.database.Cursor;
-import android.media.AudioManager;
+import android.app.Activity;
+import android.content.Intent;
 import android.media.Ringtone;
 import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
-import android.widget.ListView;
-import android.widget.SeekBar;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-import java.util.ArrayList;
-import java.util.List;
 
 public class SoundActivity extends AppCompatActivity {
 
-    private Ringtone currentPlayingRingtone;
-    private final List<String> ringtoneTitles = new ArrayList<>();
-    private final List<Uri> ringtoneUris = new ArrayList<>();
-    private TextView txtCurrentRingtone;
+    private static final int REQ_RINGTONE_1 = 101;
+    private static final int REQ_RINGTONE_2 = 102;
+    private static final int REQ_NOTIF = 103;
+    private static final int REQ_ALARM = 104;
+
+    private TextView tvRingtone1, tvRingtone2, tvNotifSound, tvAlarmSound;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sound);
 
-        txtCurrentRingtone = findViewById(R.id.txtCurrentRingtone);
-        ListView listRingtones = findViewById(R.id.listRingtones);
-        SeekBar seekRingVolume = findViewById(R.id.seekRingVolume);
-        SeekBar seekMediaVolume = findViewById(R.id.seekMediaVolume);
+        TextView btnBack = findViewById(R.id.btnBackSound);
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        setupVolumeControls(seekRingVolume, seekMediaVolume);
-        loadDeviceRingtones();
+        tvRingtone1 = findViewById(R.id.tvRingtone1);
+        tvRingtone2 = findViewById(R.id.tvRingtone2);
+        tvNotifSound = findViewById(R.id.tvNotifSound);
+        tvAlarmSound = findViewById(R.id.tvAlarmSound);
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_single_choice,
-                ringtoneTitles
-        );
-        listRingtones.setAdapter(adapter);
-        listRingtones.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-
-        listRingtones.setOnItemClickListener((parent, view, position, id) -> {
-            stopCurrentRingtone();
-            Uri selectedUri = ringtoneUris.get(position);
-            String selectedTitle = ringtoneTitles.get(position);
-
-            txtCurrentRingtone.setText("Selected: " + selectedTitle);
-
-            currentPlayingRingtone = RingtoneManager.getRingtone(getApplicationContext(), selectedUri);
-            if (currentPlayingRingtone != null) {
-                currentPlayingRingtone.play();
-            }
-        });
+        findViewById(R.id.btnRingtone1).setOnClickListener(v -> openPicker(RingtoneManager.TYPE_RINGTONE, "Phone ringtone 1", REQ_RINGTONE_1));
+        findViewById(R.id.btnRingtone2).setOnClickListener(v -> openPicker(RingtoneManager.TYPE_RINGTONE, "Phone ringtone 2", REQ_RINGTONE_2));
+        findViewById(R.id.btnNotifSound).setOnClickListener(v -> openPicker(RingtoneManager.TYPE_NOTIFICATION, "Default notification sound", REQ_NOTIF));
+        findViewById(R.id.btnAlarmSound).setOnClickListener(v -> openPicker(RingtoneManager.TYPE_ALARM, "Default alarm sound", REQ_ALARM));
     }
 
-    private void setupVolumeControls(SeekBar ringSeek, SeekBar mediaSeek) {
-        AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-        if (audioManager == null) return;
-
-        ringSeek.setMax(audioManager.getStreamMaxVolume(AudioManager.STREAM_RING));
-        ringSeek.setProgress(audioManager.getStreamVolume(AudioManager.STREAM_RING));
-        ringSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (fromUser) {
-                    audioManager.setStreamVolume(AudioManager.STREAM_RING, progress, 0);
-                }
-            }
-            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-            @Override public void onStopTrackingTouch(SeekBar seekBar) {}
-        });
-
-        mediaSeek.setMax(audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
-        mediaSeek.setProgress(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
-        mediaSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (fromUser) {
-                    audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, progress, 0);
-                }
-            }
-            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-            @Override public void onStopTrackingTouch(SeekBar seekBar) {}
-        });
-    }
-
-    private void loadDeviceRingtones() {
-        RingtoneManager manager = new RingtoneManager(this);
-        manager.setType(RingtoneManager.TYPE_RINGTONE);
-        Cursor cursor = manager.getCursor();
-
-        if (cursor != null && cursor.moveToFirst()) {
-            do {
-                String title = cursor.getString(RingtoneManager.TITLE_COLUMN_INDEX);
-                Uri uri = manager.getRingtoneUri(cursor.getPosition());
-                ringtoneTitles.add(title);
-                ringtoneUris.add(uri);
-            } while (cursor.moveToNext());
-        }
-    }
-
-    private void stopCurrentRingtone() {
-        if (currentPlayingRingtone != null && currentPlayingRingtone.isPlaying()) {
-            currentPlayingRingtone.stop();
-        }
+    private void openPicker(int type, String title, int reqCode) {
+        Intent intent = new Intent(RingtoneManager.ACTION_RINGTONE_PICKER);
+        intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, type);
+        intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, title);
+        intent.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, RingtoneManager.getDefaultUri(type));
+        startActivityForResult(intent, reqCode);
     }
 
     @Override
-    protected void onPause() {
-        super.onPause();
-        stopCurrentRingtone();
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode == Activity.RESULT_OK && data != null) {
+            Uri uri = data.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
+            String name = "Silent";
+            if (uri != null) {
+                Ringtone rt = RingtoneManager.getRingtone(this, uri);
+                if (rt != null) name = rt.getTitle(this);
+            }
+            if (requestCode == REQ_RINGTONE_1) tvRingtone1.setText(name);
+            else if (requestCode == REQ_RINGTONE_2) tvRingtone2.setText(name);
+            else if (requestCode == REQ_NOTIF) tvNotifSound.setText(name);
+            else if (requestCode == REQ_ALARM) tvAlarmSound.setText(name);
+        }
     }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        stopCurrentRingtone();
-    }
- }
+}
