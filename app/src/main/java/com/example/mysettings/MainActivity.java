@@ -1,10 +1,12 @@
 package com.example.mysettings;
 
 import android.content.Intent;
-import android.content.res.Resources;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
-import android.widget.Toast;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -14,45 +16,66 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        bindByName("btnNetwork", NetworkInternetActivity.class, null);
-        bindByName("btnStorage", StorageActivity.class, null);
-        bindByName("btnMemory", MemoryUseActivity.class, null);
-        bindByName("btnDisplay", DisplayActivity.class, null);
-        bindByName("btnSound", SoundActivity.class, null);
-        bindByName("btnSystem", SystemActivity.class, null);
+        bindSub(R.id.btnNetwork, "network_internet");
+        bindSub(R.id.btnConnectedDevices, "connected_devices");
+        bindSub(R.id.btnAppsNotifications, "apps_notifications");
+        bindSub(R.id.btnAppUpdate, "app_update");
+        bindSub(R.id.btnBatteryLab, "battery_lab");
+        bindAct(R.id.btnDisplay, DisplayActivity.class);
+        bindSub(R.id.btnSystemNavigation, "system_navigation");
+        bindSub(R.id.btnThemeLockscreen, "theme_lockscreen");
+        bindAct(R.id.btnSound, SoundActivity.class);
+        bindAct(R.id.btnStorage, StorageActivity.class);
+        bindSub(R.id.btnSecurityLocation, "security_location");
+        bindSub(R.id.btnAccounts, "accounts");
+        bindSub(R.id.btnGameMode, "game_mode");
+        bindSub(R.id.btnSmartPanel, "smart_panel");
+        bindSub(R.id.btnVoiceBroadcast, "voice_broadcast");
+        bindSub(R.id.btnMicroIntelligence, "micro_intelligence");
+        bindSub(R.id.btnAccessibility, "accessibility");
+        bindSub(R.id.btnDigitalWellbeing, "digital_wellbeing");
+        bindSub(R.id.btnGoogle, "google");
+        bindSub(R.id.btnHiosLab, "hios_lab");
+        bindAct(R.id.btnSystem, SystemActivity.class);
 
-        bindByName("btnConnectedDevices", null, "Connected devices");
-        bindByName("btnAppsNotifications", null, "Apps & notifications");
-        bindByName("btnAppUpdate", null, "System apps are up to date");
-        bindByName("btnBatteryLab", null, "Battery Lab: 57% - 1 day, 14 hr left");
-        bindByName("btnSystemNavigation", null, "System navigation");
-        bindByName("btnThemeLockscreen", null, "Theme & lockscreen");
-        bindByName("btnSecurityLocation", null, "Security & location");
-        bindByName("btnAccounts", null, "No accounts added");
-        bindByName("btnGameMode", null, "Game mode enabled");
-        bindByName("btnSmartPanel", null, "Smart Panel");
-        bindByName("btnVoiceBroadcast", null, "Intelligent voice broadcast");
-        bindByName("btnMicroIntelligence", null, "Micro intelligence");
-        bindByName("btnAccessibility", null, "Accessibility");
-        bindByName("btnDigitalWellbeing", null, "Digital Wellbeing");
-        bindByName("btnGoogle", null, "Google Services");
-        bindByName("btnHiosLab", null, "HiOS Lab");
+        EditText etSearch = findViewById(R.id.etSearchSettings);
+        LinearLayout listContainer = findViewById(R.id.containerSettingsList);
+        if (etSearch != null && listContainer != null) {
+            etSearch.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    String query = s.toString().toLowerCase().trim();
+                    for (int i = 0; i < listContainer.getChildCount(); i++) {
+                        View child = listContainer.getChildAt(i);
+                        if (child.getTag() != null) {
+                            String tags = child.getTag().toString().toLowerCase();
+                            boolean match = query.isEmpty() || tags.contains(query);
+                            child.setVisibility(match ? View.VISIBLE : View.GONE);
+                            if (i + 1 < listContainer.getChildCount()) {
+                                listContainer.getChildAt(i + 1).setVisibility(match ? View.VISIBLE : View.GONE);
+                            }
+                        }
+                    }
+                }
+                @Override public void afterTextChanged(Editable s) {}
+            });
+        }
     }
 
-    private void bindByName(String idName, Class<?> targetActivity, String toastMessage) {
-        Resources res = getResources();
-        int resId = res.getIdentifier(idName, "id", getPackageName());
-        if (resId == 0) return;
+    private void bindAct(int id, Class<?> cls) {
+        View v = findViewById(id);
+        if (v != null) v.setOnClickListener(view -> startActivity(new Intent(this, cls)));
+    }
 
-        View view = findViewById(resId);
-        if (view != null) {
-            view.setOnClickListener(v -> {
-                if (targetActivity != null) {
-                    startActivity(new Intent(this, targetActivity));
-                } else if (toastMessage != null) {
-                    Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show();
-                }
+    private void bindSub(int id, String key) {
+        View v = findViewById(id);
+        if (v != null) {
+            v.setOnClickListener(view -> {
+                Intent i = new Intent(this, SubSettingActivity.class);
+                i.putExtra(SubSettingActivity.EXTRA_KEY, key);
+                startActivity(i);
             });
         }
     }
 }
+
