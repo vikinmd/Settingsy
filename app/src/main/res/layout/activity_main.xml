@@ -1,63 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F2F2F7"
-    android:fillViewport="true">
+    android:orientation="vertical"
+    android:background="#F2F2F7">
 
+    <!-- Top Search Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingBottom="24dp">
+        android:paddingHorizontal="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="12dp"
+        android:background="@android:color/white"
+        android:elevation="2dp">
 
-        <!-- Top Search Bar Container -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
+            android:background="@drawable/search_bg"
+            android:gravity="center_vertical"
             android:paddingHorizontal="16dp"
-            android:paddingTop="16dp"
-            android:paddingBottom="12dp"
-            android:background="@android:color/white"
-            android:elevation="1dp">
+            android:orientation="horizontal">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@drawable/search_bg"
-                android:gravity="center_vertical"
-                android:paddingHorizontal="16dp"
-                android:orientation="horizontal">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@android:drawable/ic_menu_search"
+                android:tint="#8E8E93" />
 
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@android:drawable/ic_menu_search"
-                    android:tint="#8E8E93" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Search settings"
-                    android:textSize="16sp"
-                    android:textColor="#8E8E93"
-                    android:layout_marginStart="12dp" />
-            </LinearLayout>
+            <EditText
+                android:id="@+id/etSearchSettings"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="Search settings"
+                android:textColorHint="#8E8E93"
+                android:textColor="#1C1C1E"
+                android:textSize="16sp"
+                android:singleLine="true"
+                android:layout_marginStart="12dp" />
         </LinearLayout>
+    </LinearLayout>
 
-        <!-- Settings Card Container -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
         <LinearLayout
+            android:id="@+id/containerSettingsList"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@android:color/white"
-            android:layout_marginTop="12dp"
-            android:elevation="1dp">
+            android:layout_marginTop="10dp"
+            android:paddingBottom="24dp">
 
-            <!-- 1. Connected devices -->
-            <LinearLayout
-                android:id="@+id/btnConnectedDevices"
-                style="@style/SettingItemStyle">
+            <!-- 1. Network & internet -->
+            <LinearLayout android:id="@+id/btnNetwork" style="@style/SettingItemStyle" android:tag="network internet wifi mobile data hotspot vpn">
+                <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#2979FF" />
+                <LinearLayout style="@style/SettingTextContainerStyle">
+                    <TextView style="@style/SettingTitleStyle" android:text="Network &amp; internet" />
+                    <TextView style="@style/SettingSubtitleStyle" android:text="Wi-Fi, mobile, data usage" />
+                </LinearLayout>
+            </LinearLayout>
+            <View style="@style/DividerStyle" />
+
+            <!-- 2. Connected devices -->
+            <LinearLayout android:id="@+id/btnConnectedDevices" style="@style/SettingItemStyle" android:tag="connected devices bluetooth cast otg printing">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#007AFF" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Connected devices" />
@@ -66,10 +79,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 2. Apps & notifications -->
-            <LinearLayout
-                android:id="@+id/btnAppsNotifications"
-                style="@style/SettingItemStyle">
+            <!-- 3. Apps & notifications -->
+            <LinearLayout android:id="@+id/btnAppsNotifications" style="@style/SettingItemStyle" android:tag="apps notifications permissions default apps">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_apps" android:tint="#007AFF" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Apps &amp; notifications" />
@@ -78,10 +89,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 3. App update -->
-            <LinearLayout
-                android:id="@+id/btnAppUpdate"
-                style="@style/SettingItemStyle">
+            <!-- 4. App update -->
+            <LinearLayout android:id="@+id/btnAppUpdate" style="@style/SettingItemStyle" android:tag="app update discover">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_apps" android:tint="#34C759" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="App update" />
@@ -90,22 +99,18 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 4. Battery lab -->
-            <LinearLayout
-                android:id="@+id/btnBatteryLab"
-                style="@style/SettingItemStyle">
+            <!-- 5. Battery lab -->
+            <LinearLayout android:id="@+id/btnBatteryLab" style="@style/SettingItemStyle" android:tag="battery lab power saving percentage">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_battery" android:tint="#34C759" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Battery lab" />
-                    <TextView style="@style/SettingSubtitleStyle" android:text="57% - About 1 day, 14 hr left" />
+                    <TextView style="@style/SettingSubtitleStyle" android:text="56% - About 1 day, 15 hr left" />
                 </LinearLayout>
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 5. Display -->
-            <LinearLayout
-                android:id="@+id/btnDisplay"
-                style="@style/SettingItemStyle">
+            <!-- 6. Display -->
+            <LinearLayout android:id="@+id/btnDisplay" style="@style/SettingItemStyle" android:tag="display wallpaper sleep brightness font size">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_battery" android:tint="#FF9500" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Display" />
@@ -114,10 +119,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 6. System navigation -->
-            <LinearLayout
-                android:id="@+id/btnSystemNavigation"
-                style="@style/SettingItemStyle">
+            <!-- 7. System navigation -->
+            <LinearLayout android:id="@+id/btnSystemNavigation" style="@style/SettingItemStyle" android:tag="system navigation key gesture mix">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#007AFF" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="System navigation" />
@@ -126,10 +129,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 7. Theme & lockscreen -->
-            <LinearLayout
-                android:id="@+id/btnThemeLockscreen"
-                style="@style/SettingItemStyle">
+            <!-- 8. Theme & lockscreen -->
+            <LinearLayout android:id="@+id/btnThemeLockscreen" style="@style/SettingItemStyle" android:tag="theme lockscreen wallpaper fonts diy">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_apps" android:tint="#FF2D55" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Theme &amp; lockscreen" />
@@ -138,10 +139,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 8. Sound -->
-            <LinearLayout
-                android:id="@+id/btnSound"
-                style="@style/SettingItemStyle">
+            <!-- 9. Sound -->
+            <LinearLayout android:id="@+id/btnSound" style="@style/SettingItemStyle" android:tag="sound volume ringtone vibration do not disturb">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#5856D6" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Sound" />
@@ -150,22 +149,18 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 9. Storage -->
-            <LinearLayout
-                android:id="@+id/btnStorage"
-                style="@style/SettingItemStyle">
+            <!-- 10. Storage -->
+            <LinearLayout android:id="@+id/btnStorage" style="@style/SettingItemStyle" android:tag="storage ram 256gb 8gb memory space">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#34C759" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Storage" />
-                    <TextView style="@style/SettingSubtitleStyle" android:text="256 GB · 0 photos, 0 videos" />
+                    <TextView style="@style/SettingSubtitleStyle" android:text="256 GB · 8 GB RAM · 0 photos, 0 videos" />
                 </LinearLayout>
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 10. Security & location -->
-            <LinearLayout
-                android:id="@+id/btnSecurityLocation"
-                style="@style/SettingItemStyle">
+            <!-- 11. Security & location -->
+            <LinearLayout android:id="@+id/btnSecurityLocation" style="@style/SettingItemStyle" android:tag="security location screen lock fingerprint face unlock">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#FF3B30" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Security &amp; location" />
@@ -174,22 +169,18 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 11. Accounts -->
-            <LinearLayout
-                android:id="@+id/btnAccounts"
-                style="@style/SettingItemStyle">
+            <!-- 12. Accounts -->
+            <LinearLayout android:id="@+id/btnAccounts" style="@style/SettingItemStyle" android:tag="accounts hi account sync emergency">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#007AFF" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Accounts" />
-                    <TextView style="@style/SettingSubtitleStyle" android:text="No accounts added" />
+                    <TextView style="@style/SettingSubtitleStyle" android:text="Hi Account, emergency information" />
                 </LinearLayout>
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 12. Game mode -->
-            <LinearLayout
-                android:id="@+id/btnGameMode"
-                style="@style/SettingItemStyle">
+            <!-- 13. Game mode -->
+            <LinearLayout android:id="@+id/btnGameMode" style="@style/SettingItemStyle" android:tag="game mode assistant panel boost">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_apps" android:tint="#34C759" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Game mode" />
@@ -198,10 +189,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 13. Smart Panel -->
-            <LinearLayout
-                android:id="@+id/btnSmartPanel"
-                style="@style/SettingItemStyle">
+            <!-- 14. Smart Panel -->
+            <LinearLayout android:id="@+id/btnSmartPanel" style="@style/SettingItemStyle" android:tag="smart panel shortcut">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#007AFF" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Smart Panel" />
@@ -210,10 +199,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 14. Intelligent voice broadcast -->
-            <LinearLayout
-                android:id="@+id/btnVoiceBroadcast"
-                style="@style/SettingItemStyle">
+            <!-- 15. Intelligent voice broadcast -->
+            <LinearLayout android:id="@+id/btnVoiceBroadcast" style="@style/SettingItemStyle" android:tag="intelligent voice broadcast incoming call sms whatsapp">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#5856D6" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Intelligent voice broadcast" />
@@ -222,10 +209,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 15. Micro intelligence -->
-            <LinearLayout
-                android:id="@+id/btnMicroIntelligence"
-                style="@style/SettingItemStyle">
+            <!-- 16. Micro intelligence -->
+            <LinearLayout android:id="@+id/btnMicroIntelligence" style="@style/SettingItemStyle" android:tag="micro intelligence quick start gesture">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_apps" android:tint="#34C759" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Micro intelligence" />
@@ -234,10 +219,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 16. Accessibility -->
-            <LinearLayout
-                android:id="@+id/btnAccessibility"
-                style="@style/SettingItemStyle">
+            <!-- 17. Accessibility -->
+            <LinearLayout android:id="@+id/btnAccessibility" style="@style/SettingItemStyle" android:tag="accessibility hi translate magnification color inversion">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#5856D6" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Accessibility" />
@@ -246,10 +229,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 17. Digital Wellbeing -->
-            <LinearLayout
-                android:id="@+id/btnDigitalWellbeing"
-                style="@style/SettingItemStyle">
+            <!-- 18. Digital Wellbeing -->
+            <LinearLayout android:id="@+id/btnDigitalWellbeing" style="@style/SettingItemStyle" android:tag="digital wellbeing screen time dashboard wind down">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_apps" android:tint="#34C759" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Digital Wellbeing" />
@@ -258,10 +239,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 18. Google -->
-            <LinearLayout
-                android:id="@+id/btnGoogle"
-                style="@style/SettingItemStyle">
+            <!-- 19. Google -->
+            <LinearLayout android:id="@+id/btnGoogle" style="@style/SettingItemStyle" android:tag="google services sign in">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#007AFF" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="Google" />
@@ -270,10 +249,8 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 19. HiOS Lab -->
-            <LinearLayout
-                android:id="@+id/btnHiosLab"
-                style="@style/SettingItemStyle">
+            <!-- 20. HiOS Lab -->
+            <LinearLayout android:id="@+id/btnHiosLab" style="@style/SettingItemStyle" android:tag="hios lab experimental">
                 <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_devices" android:tint="#5856D6" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="HiOS Lab" />
@@ -282,11 +259,9 @@
             </LinearLayout>
             <View style="@style/DividerStyle" />
 
-            <!-- 20. System -->
-            <LinearLayout
-                android:id="@+id/btnSystem"
-                style="@style/SettingItemStyle">
-                <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_apps" android:tint="#007AFF" />
+            <!-- 21. System -->
+            <LinearLayout android:id="@+id/btnSystem" style="@style/SettingItemStyle" android:tag="system languages time backup reset options about phone">
+                <ImageView style="@style/SettingIconStyle" android:src="@drawable/ic_settings" android:tint="#007AFF" />
                 <LinearLayout style="@style/SettingTextContainerStyle">
                     <TextView style="@style/SettingTitleStyle" android:text="System" />
                     <TextView style="@style/SettingSubtitleStyle" android:text="Languages, time, backup, updates" />
@@ -294,6 +269,5 @@
             </LinearLayout>
 
         </LinearLayout>
-
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</LinearLayout>
