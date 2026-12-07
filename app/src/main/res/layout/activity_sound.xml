@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F2F2F7">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sound &amp; vibration"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#1C1C1E"
+        android:padding="24dp" />
+
+    <!-- Volume Sliders Card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        android:padding="16dp"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ring &amp; notification volume"
+            android:textSize="14sp"
+            android:textColor="#1C1C1E" />
+
+        <SeekBar
+            android:id="@+id/seekRingVolume"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Media volume"
+            android:textSize="14sp"
+            android:textColor="#1C1C1E" />
+
+        <SeekBar
+            android:id="@+id/seekMediaVolume"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+    <!-- Phone Ringtone Section Header -->
+    <TextView
+        android:id="@+id/txtCurrentRingtone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Phone ringtone (Tap to preview &amp; select)"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#8E8E93"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="8dp" />
+
+    <!-- Live List of Phone's System Ringtones -->
+    <ListView
+        android:id="@+id/listRingtones"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@android:color/white"
+        android:divider="#E5E5EA"
+        android:dividerHeight="0.5dp" />
+
+</LinearLayout>
