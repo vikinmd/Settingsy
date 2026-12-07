@@ -3,21 +3,49 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:background="#FFFFFF"
+    android:paddingHorizontal="20dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Memory Usage"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="24dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/btnBackMemory" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="&lt;" android:textSize="24sp" android:textColor="#2979FF" android:paddingEnd="16dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Memory use" android:textSize="20sp" android:textColor="#1C1C1E" />
+    </LinearLayout>
 
-    <TextView
-        android:id="@+id/tvMemoryStatus"
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="3 hours" android:textSize="16sp" android:textColor="#1C1C1E" android:paddingVertical="12dp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Average memory use" android:textSize="13sp" android:textColor="#2979FF" android:layout_marginTop="8dp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2.5 GB" android:textSize="32sp" android:textColor="#2979FF" android:layout_marginTop="4dp" />
+
+    <ProgressBar
+        style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Loading memory status..."
-        android:textSize="18sp"/>
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="31"
+        android:progressTint="#2979FF"
+        android:layout_marginVertical="14dp" />
 
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="14dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Performance" android:textSize="16sp" android:textColor="#1C1C1E" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Normal" android:textSize="14sp" android:textColor="#8E8E93" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="14dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Total memory" android:textSize="16sp" android:textColor="#1C1C1E" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="8.0 GB" android:textSize="14sp" android:textColor="#8E8E93" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="14dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Average used (%)" android:textSize="16sp" android:textColor="#1C1C1E" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="31%" android:textSize="14sp" android:textColor="#8E8E93" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="14dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Free" android:textSize="16sp" android:textColor="#1C1C1E" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5.5 GB" android:textSize="14sp" android:textColor="#8E8E93" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingVertical="14dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Memory used by apps" android:textSize="16sp" android:textColor="#1C1C1E" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="27 apps used memory in the last 3 hours" android:textSize="12sp" android:textColor="#8E8E93" android:layout_marginTop="2dp" />
+    </LinearLayout>
 </LinearLayout>
