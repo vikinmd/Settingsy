@@ -1,23 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:background="#F2F2F7">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Storage"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="24dp"/>
-
-    <TextView
-        android:id="@+id/tvStorageInfo"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Loading storage info..."
-        android:textSize="18sp"/>
+        android:orientation="vertical">
 
-</LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Storage"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#1C1C1E"
+            android:padding="24dp" />
+
+        <!-- Top Storage Summary Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:padding="24dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="243.30 GB Free"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="#34C759" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="12.70 GB used of 256 GB · 8 GB RAM"
+                android:textSize="14sp"
+                android:textColor="#8E8E93"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- Category Breakdown Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:paddingVertical="4dp">
+
+            <!-- Photos & Videos: 0 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Photos &amp; videos" android:textSize="16sp" android:textColor="#1C1C1E"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 B" android:textSize="14sp" android:textColor="#8E8E93"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="0.5dp" android:background="#C6C6C8" android:layout_marginStart="16dp"/>
+
+            <!-- Music & Audio -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Music &amp; audio" android:textSize="16sp" android:textColor="#1C1C1E"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 B" android:textSize="14sp" android:textColor="#8E8E93"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="0.5dp" android:background="#C6C6C8" android:layout_marginStart="16dp"/>
+
+            <!-- Other Apps -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Other apps" android:textSize="16sp" android:textColor="#1C1C1E"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2.40 GB" android:textSize="14sp" android:textColor="#8E8E93"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="0.5dp" android:background="#C6C6C8" android:layout_marginStart="16dp"/>
+
+            <!-- System -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="System" android:textSize="16sp" android:textColor="#1C1C1E"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="10.30 GB" android:textSize="14sp" android:textColor="#8E8E93"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
