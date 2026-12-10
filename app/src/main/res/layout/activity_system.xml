@@ -218,7 +218,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:gravity="center"
+                    :gravity="center"
                     android:orientation="vertical">
 
                     <TextView
@@ -239,7 +239,7 @@
                 </LinearLayout>
 
                 <LinearLayout
-android:layout_width="0dp"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
@@ -478,7 +478,7 @@ android:layout_width="0dp"
                 android:textColor="#1C1C1E" />
         </LinearLayout>
 
-        <LinearLayout
+         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -746,7 +746,7 @@ android:layout_width="0dp"
                     android:textColor="#1C1C1E" />
 
                 <TextView
-            android:layout_width="wrap_content"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="CC9-H626FGH-P-190902V139"
                     android:textSize="12sp"
@@ -787,40 +787,52 @@ android:layout_width="0dp"
         </LinearLayout>
     </ScrollView>
 
-    <!-- 5. Power-Off / Black Screen Sequence Overlay -->
-    <LinearLayout
+    <!-- 5. Shutting down -> 5s Black -> 5s TECNO -> Launcher -->
+    <FrameLayout
         android:id="@+id/layoutBootScreen"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:gravity="center"
         android:background="#000000"
         android:visibility="gone">
-
-        <TextView
-            android:id="@+id/txtBootLogo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="itel"
-            android:textSize="48sp"
-            android:textStyle="bold"
-            android:textColor="#FF0033" />
 
         <TextView
             android:id="@+id/txtBootStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Erasing internal storage..."
-            android:textSize="14sp"
-            android:textColor="#AAAAAA"
-            android:layout_marginTop="20dp" />
+            android:layout_gravity="center"
+            android:text="Shutting down..."
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:visibility="gone" />
 
-        <ProgressBar
-            android:id="@+id/progressBoot"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:indeterminateTint="#FFFFFF"
-            android:layout_marginTop="16dp" />
-    </LinearLayout>
+        <LinearLayout
+            android:id="@+id/layoutTecnoScreen"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="#000000"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txtTecnoBrand"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TECNO"
+                android:textSize="44sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.22"
+                android:textColor="#2979FF" />
+
+            <TextView
+                android:id="@+id/txtTecnoSub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="powered by Android"
+                android:textSize="13sp"
+                android:textColor="#90A4AE"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+    </FrameLayout>
 
 </FrameLayout>
